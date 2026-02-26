@@ -15,6 +15,7 @@ Long-running terminal commands finish silently. `notify` gives you instant feedb
 - **PID watch** — `notify watch --pid 12345` to retroactively monitor a running process
 - **Pipe mode** — trigger notifications from stdin streams with pattern matching
 - **Template variables** — `{profile}`, `{duration}`, `{time}`, `{hostname}`, and more
+- **AI voice generation** — pre-generate high-quality OpenAI TTS voices for frequently used messages, cached for instant playback
 - **Event logging** — full history with summary tables, hourly breakdowns, and JSON export
 - **Cooldown** — rate limiting to prevent notification spam from watch loops
 - **Silent mode** — temporarily suppress all notifications
@@ -81,6 +82,7 @@ Voice step types (`discord_voice`, `telegram_voice`) require `ffmpeg` on PATH fo
 - **[Step Types](Step-Types)** — all 10 notification types with examples
 - **[Template Variables](Template-Variables)** — all placeholders for dynamic text
 - **[Commands](Commands)** — complete CLI reference
+- **[AI Voice Generation](AI-Voice-Generation)** — OpenAI TTS setup, caching, and voice commands
 - **[Dashboard](Dashboard)** — web UI documentation
 - **[Claude Code Integration](Claude-Code-Integration)** — hook setup for AI coding sessions
 - **[Examples](Examples)** — real-world use cases and configurations

@@ -87,6 +87,8 @@ Text-to-speech using the OS-native TTS engine.
 
 **Platform:** Windows (SAPI), macOS (`say` command), Linux (`espeak`).
 
+**AI voice:** When configured, cached AI voice files (generated via `notify voice generate`) are used automatically instead of system TTS. See [AI Voice Generation](AI-Voice-Generation).
+
 ---
 
 ## toast
@@ -136,7 +138,7 @@ Generate TTS audio and upload it to Discord as a WAV file attachment.
 | `text` | yes | Text to speak and caption (supports template variables) |
 | `when` | no | When condition |
 
-**Requires:** `discord_webhook` in credentials. Uses OS-native TTS to render audio.
+**Requires:** `discord_webhook` in credentials. Uses OS-native TTS to render audio (or cached AI voice when available).
 
 ```json
 { "type": "discord_voice", "text": "{Profile} needs your attention" }
@@ -190,7 +192,7 @@ Generate TTS audio and upload it to Telegram as a WAV audio file.
 | `text` | yes | Text to speak and caption (supports template variables) |
 | `when` | no | When condition |
 
-**Requires:** `telegram_token` and `telegram_chat_id` in credentials. Displays as an inline audio player in Telegram.
+**Requires:** `telegram_token` and `telegram_chat_id` in credentials. Uses cached AI voice when available. Displays as an inline audio player in Telegram.
 
 ```json
 { "type": "telegram_audio", "text": "{Profile} build complete" }
@@ -208,7 +210,7 @@ Generate TTS audio, convert to OGG/OPUS, and upload as a Telegram voice bubble.
 | `text` | yes | Text to speak and caption (supports template variables) |
 | `when` | no | When condition |
 
-**Requires:** `telegram_token` and `telegram_chat_id` in credentials. Also requires `ffmpeg` on PATH for WAV-to-OGG conversion. Renders as a native voice bubble in Telegram (unlike `telegram_audio` which shows an audio player).
+**Requires:** `telegram_token` and `telegram_chat_id` in credentials. Also requires `ffmpeg` on PATH for WAV-to-OGG conversion. Uses cached AI voice when available. Renders as a native voice bubble in Telegram (unlike `telegram_audio` which shows an audio player).
 
 ```json
 { "type": "telegram_voice", "text": "{Profile} needs attention" }

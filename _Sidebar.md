@@ -12,6 +12,7 @@
 - [Commands](Commands)
 
 **Features**
+- [AI Voice Generation](AI-Voice-Generation)
 - [Dashboard](Dashboard)
 - [Claude Code Integration](Claude-Code-Integration)
 

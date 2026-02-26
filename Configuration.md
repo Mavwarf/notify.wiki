@@ -38,6 +38,7 @@ Set in the `"config"` block:
 | `output_lines` | int | `0` | Lines of command output to capture for `{output}` (0-1000) |
 | `shell_hook_threshold` | int | `0` | Default threshold (seconds) for `notify shell-hook install` (0 = use built-in 30s) |
 | `exit_codes` | object | `{}` | Map exit codes to action names (see below) |
+| `openai_voice` | object | `{}` | AI voice generation settings (see below) |
 | `credentials` | object | `{}` | Global credentials for remote steps |
 
 ```json
@@ -56,11 +57,18 @@ Set in the `"config"` block:
       "1": "error",
       "130": "cancelled"
     },
+    "openai_voice": {
+      "model": "tts-1",
+      "voice": "nova",
+      "speed": 1.0,
+      "min_uses": 3
+    },
     "credentials": {
       "discord_webhook": "$DISCORD_WEBHOOK",
       "slack_webhook": "$SLACK_WEBHOOK",
       "telegram_token": "$TELEGRAM_TOKEN",
-      "telegram_chat_id": "$TELEGRAM_CHAT_ID"
+      "telegram_chat_id": "$TELEGRAM_CHAT_ID",
+      "openai_api_key": "$OPENAI_API_KEY"
     }
   }
 }
@@ -76,6 +84,7 @@ Credentials for remote notification services are set in the `credentials` object
 | `slack_webhook` | `slack` steps |
 | `telegram_token` | `telegram`, `telegram_audio`, `telegram_voice` steps |
 | `telegram_chat_id` | `telegram`, `telegram_audio`, `telegram_voice` steps |
+| `openai_api_key` | AI voice generation (`notify voice generate`, `notify voice test`) |
 
 ### Environment variable expansion
 
@@ -245,6 +254,32 @@ Unmapped codes fall back to: 0 → `ready`, non-zero → `error`.
 
 Comma-separated actions work in exit code values: `"2": "warning,attention"`.
 
+## AI voice generation (`openai_voice`)
+
+Pre-generate high-quality AI voices for `say` step messages using the OpenAI TTS API. When a cached voice file exists, the runner plays it directly instead of using system TTS. Everything works without an API key — AI voices are purely additive.
+
+```json
+"openai_voice": {
+  "model": "tts-1",
+  "voice": "nova",
+  "speed": 1.0,
+  "min_uses": 3
+}
+```
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `model` | string | `"tts-1"` | OpenAI model: `tts-1` (faster) or `tts-1-hd` (higher quality) |
+| `voice` | string | `"nova"` | Voice: `alloy`, `echo`, `fable`, `onyx`, `nova`, `shimmer` |
+| `speed` | float | `1.0` | Playback speed (0.25–4.0) |
+| `min_uses` | int | `3` | Minimum event log occurrences before generating a voice |
+
+Cached WAV files are stored in the data directory (`~/.config/notify/voice-cache/` on Linux/macOS, `%APPDATA%\notify\voice-cache\` on Windows). Each file is named by a SHA-256 hash of the text, so identical messages always map to the same file.
+
+Only fully static messages can be pre-generated. Messages containing runtime-dependent variables like `{duration}`, `{time}`, `{command}`, or `{output}` fall back to system TTS.
+
+See [Commands — voice](Commands#voice--ai-voice-generation) for CLI usage.
+
 ## Config validation
 
 Run `notify config validate` to check for errors without executing. Validation catches:
@@ -278,10 +313,17 @@ All problems are collected into a single multi-line error for easy fixing.
       "0": "ready",
       "130": "cancelled"
     },
+    "openai_voice": {
+      "model": "tts-1",
+      "voice": "nova",
+      "speed": 1.0,
+      "min_uses": 3
+    },
     "credentials": {
       "discord_webhook": "$DISCORD_WEBHOOK",
       "telegram_token": "$TELEGRAM_TOKEN",
-      "telegram_chat_id": "$TELEGRAM_CHAT_ID"
+      "telegram_chat_id": "$TELEGRAM_CHAT_ID",
+      "openai_api_key": "$OPENAI_API_KEY"
     }
   },
   "profiles": {

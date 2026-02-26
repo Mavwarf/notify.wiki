@@ -257,13 +257,84 @@ Press `x` or `Esc` to exit.
 
 ---
 
-## voice — Voice stats
+## voice — AI voice generation
+
+Manage AI-generated voices using the OpenAI TTS API. Pre-generate high-quality WAV files for frequently used `say` step messages. When a cached voice exists, the runner plays it directly instead of using system TTS.
+
+**Requires:** `openai_api_key` in credentials and `openai_voice` config block. See [Configuration](Configuration) for setup.
+
+### voice generate
+
+```
+notify voice generate [--config <path>] [--min-uses <N>]
+```
+
+Scan the event log for frequently used say-step texts and generate AI voice WAVs for them.
+
+```bash
+notify voice generate                     # Use config defaults
+notify voice generate --min-uses 1        # Generate for all used texts
+notify voice generate --min-uses 20       # Only high-frequency texts
+```
+
+- Filters by `min_uses` threshold (default: config value or 3)
+- Skips texts with dynamic template variables (`{duration}`, `{time}`, `{command}`, etc.)
+- Skips texts that already have cached WAVs
+- 21-second delay between API calls to respect rate limits
+
+### voice test
+
+```
+notify voice test [--voice <name>] [--speed <N>] [--model <name>] <text>
+```
+
+Generate and immediately play back a voice sample. Useful for previewing different voices and speeds without committing to the cache.
+
+```bash
+notify voice test "Build complete"
+notify voice test --voice nova "Ready to go"
+notify voice test --voice shimmer --speed 1.2 "All done"
+notify voice test --model tts-1-hd "High quality test"
+```
+
+Defaults come from the `openai_voice` config block.
+
+### voice play
+
+```
+notify voice play [text]
+```
+
+Play cached AI voice files. Without arguments, plays all cached voices with a short gap between each. With a text argument, plays only matching cached entries.
+
+```bash
+notify voice play                         # Play all cached voices
+notify voice play "Default done"          # Play specific cached text
+```
+
+### voice list
+
+```
+notify voice list
+```
+
+Display a table of all cached voice files: hash, voice name, file size, creation date, and original text.
+
+### voice clear
+
+```
+notify voice clear
+```
+
+Delete all cached AI voice WAV files and the cache index.
+
+### voice stats
 
 ```
 notify voice stats [days|all]
 ```
 
-Show say-step text usage frequency from the event log. Helps identify which voice lines are actually used.
+Show say-step text usage frequency from the event log. Helps identify which voice lines are most used and would benefit from AI voice generation.
 
 ```bash
 notify voice stats          # All time
@@ -317,7 +388,7 @@ List all profiles with their actions and step types. Shows annotations for `exte
 notify version
 ```
 
-Print version, build date, and platform (e.g. `notify v0.2.19 (2026-02-25) windows/amd64`).
+Print version, build date, and platform (e.g. `notify v0.2.26 (2026-02-26) windows/amd64`).
 
 ---
 
