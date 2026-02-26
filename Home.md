@@ -7,15 +7,15 @@ Long-running terminal commands finish silently. `notify` gives you instant feedb
 ## Feature highlights
 
 - **10 step types** — sound, say (TTS), toast, Discord, Discord voice, Slack, Telegram, Telegram audio, Telegram voice, webhook
+- **Profile system** — per-project configs with inheritance, aliases, and auto-selection by directory
+- **Web dashboard** — local UI with live watch, history, config viewer, dry-run testing, and charts
 - **AFK detection** — different notifications when present vs away from keyboard
 - **Command wrapper** — `notify run -- make build` with exit code mapping, output capture, and heartbeat
 - **Pipe mode** — trigger notifications from stdin streams with pattern matching
-- **Profile system** — per-project configs with inheritance, aliases, and auto-selection by directory
-- **Cooldown** — rate limiting to prevent notification spam from watch loops
-- **Silent mode** — temporarily suppress all notifications
 - **Template variables** — `{profile}`, `{duration}`, `{time}`, `{hostname}`, and more
 - **Event logging** — full history with summary tables, hourly breakdowns, and JSON export
-- **Web dashboard** — local UI with live watch, history, config viewer, dry-run testing, and charts
+- **Cooldown** — rate limiting to prevent notification spam from watch loops
+- **Silent mode** — temporarily suppress all notifications
 - **Claude Code integration** — hooks for AI coding session notifications with stdin JSON injection
 - **Cross-platform** — Windows, macOS, Linux from a single Go binary
 
