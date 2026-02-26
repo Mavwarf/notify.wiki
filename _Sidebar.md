@@ -1,0 +1,16 @@
+**[Home](Home)**
+
+**Getting Started**
+- [First-Time Setup](Getting-Started)
+- [Configuration Reference](Configuration)
+
+**Reference**
+- [Step Types](Step-Types)
+- [Template Variables](Template-Variables)
+- [Commands](Commands)
+
+**Features**
+- [Dashboard](Dashboard)
+- [Claude Code Integration](Claude-Code-Integration)
+
+**[Examples](Examples)**
