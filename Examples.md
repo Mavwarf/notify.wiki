@@ -379,6 +379,69 @@ notify history watch
 
 See [Claude Code Integration](Claude-Code-Integration) for detailed setup instructions.
 
+## Shell hook — automatic notifications
+
+Install once, and every command exceeding the threshold triggers a notification automatically:
+
+```bash
+# Install the hook (auto-detects your shell)
+notify shell-hook install
+
+# Install with a custom threshold (60 seconds instead of default 30)
+notify shell-hook install --threshold 60
+
+# Check status
+notify shell-hook status
+
+# Restart your shell (or source the config)
+source ~/.bashrc   # or source ~/.zshrc
+
+# Now any command taking longer than the threshold triggers a notification
+make build         # If this takes >30s, you get notified when it finishes
+cargo test         # Same here — no wrapping needed
+sleep 35           # Even this triggers a notification
+```
+
+Set a default threshold in config so you don't need the `--threshold` flag:
+
+```json
+{
+  "config": {
+    "shell_hook_threshold": 45,
+    "log": true
+  }
+}
+```
+
+The hook uses exit code mapping — exit 0 triggers `ready`, non-zero triggers `error`, and custom `exit_codes` mappings are honored. Profile auto-selection works too, so different directories get different notification profiles.
+
+To remove:
+
+```bash
+notify shell-hook uninstall
+```
+
+## PID watch — retroactive monitoring
+
+Forgot to wrap a command with `notify run`? Attach a notification to an already-running process:
+
+```bash
+# Find the PID of your running build
+ps aux | grep make
+# > 12345 make build
+
+# Watch it — you'll be notified when it exits
+notify watch --pid 12345
+
+# With a specific profile and action
+notify watch --pid 12345 webapp done
+
+# With logging
+notify watch --pid 12345 --log
+```
+
+The process is polled every second. When it exits, the notification fires with `{command}` set to the process name and `{duration}` set to the time watched.
+
 ## Custom sounds per project
 
 Use different WAV files for different projects:

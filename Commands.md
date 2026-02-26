@@ -148,6 +148,69 @@ Respects the `--volume` flag.
 
 ---
 
+## watch — Process monitoring
+
+```
+notify watch --pid <PID> [options] [profile] [action]
+```
+
+Watch a running process and fire a notification when it exits. Useful when you forgot to wrap a command with `notify run` — retroactively attach a notification to any running process.
+
+```bash
+notify watch --pid 12345                     # Default profile, "ready" action
+notify watch --pid 12345 webapp done         # Specific profile and action
+notify watch --pid 12345 --echo --log        # With logging and echo
+```
+
+The process is polled every second. When it exits, the specified action fires with `{command}` set to the process name and `{duration}` set to the time watched (not the process's total lifetime). Exit code mapping is not available since the exit code of an already-running process can't be reliably captured cross-platform.
+
+---
+
+## shell-hook — Automatic shell integration
+
+```
+notify shell-hook <install|uninstall|status> [--shell bash|zsh|powershell] [--threshold N]
+```
+
+Install a shell hook that automatically notifies after any command exceeding a time threshold. No `notify run` wrapping needed — install once and every long-running command triggers a notification.
+
+### install
+
+```bash
+notify shell-hook install                     # Auto-detect shell, default 30s threshold
+notify shell-hook install --shell zsh         # Explicit shell
+notify shell-hook install --threshold 60      # Custom threshold (60 seconds)
+```
+
+Appends a hook snippet to your shell config file (`.bashrc`, `.zshrc`, or PowerShell `$PROFILE`). The snippet measures elapsed time per command and calls `notify _hook` in the background when the threshold is exceeded.
+
+Threshold resolution order: `--threshold` flag > `shell_hook_threshold` in config > default 30s.
+
+### uninstall
+
+```bash
+notify shell-hook uninstall                   # Auto-detect shell
+notify shell-hook uninstall --shell bash      # Explicit shell
+```
+
+Removes the hook snippet from the shell config file. The snippet is delimited by markers (`# BEGIN notify shell-hook` / `# END notify shell-hook`) for clean removal.
+
+### status
+
+```bash
+notify shell-hook status                      # Check if installed
+```
+
+Reports whether the hook is currently installed in the detected (or specified) shell's config file.
+
+### How it works
+
+The shell hook embeds the threshold as a shell arithmetic check — no Go process spawns for short commands. Only when a command exceeds the threshold does the snippet call `notify _hook --command <cmd> --seconds <N> --exit <code>` in the background. This internal `_hook` command loads config, resolves the profile (via match rules or default), maps the exit code, and dispatches the notification — same behavior as `notify run`.
+
+Exit code mapping (`exit_codes` in config) works automatically: the snippet captures `$?` (bash/zsh) or `$LASTEXITCODE` (PowerShell) and passes it through.
+
+---
+
 ## dashboard — Web UI
 
 ```
@@ -271,5 +334,8 @@ Print version, build date, and platform (e.g. `notify v0.2.19 (2026-02-25) windo
 | `--heartbeat <dur>` | `-H` | Periodic notification during run mode (e.g. `5m`, `2m30s`) |
 | `--port <1-65535>` | `-p` | Port for dashboard command (default: 8080) |
 | `--open` | `-O` | Open dashboard in a chromeless browser window |
+| `--pid <PID>` | | Process ID to watch (watch command) |
+| `--shell <name>` | | Shell override: bash, zsh, or powershell (shell-hook command) |
+| `--threshold <N>` | | Threshold in seconds for shell hook (shell-hook install) |
 
 Flags can appear anywhere in the command — they are parsed and stripped before subcommand dispatch.

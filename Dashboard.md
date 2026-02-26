@@ -31,7 +31,7 @@ The default tab. Mirrors the terminal `history watch` output with live data refr
 
 **Donut charts** — Visual breakdown of notification share and time distribution per profile, displayed beside the summary and time-spent tables.
 
-**Approximate time spent** — Estimated active time per profile. Consecutive log entries within 5 minutes of each other count as active time; larger gaps are treated as idle.
+**Approximate time spent** — Estimated active time per profile. Consecutive log entries within 5 minutes of each other count as active time; larger gaps are treated as idle. The total uses a merged timeline across all profiles, so overlapping activity windows are counted once (not double-counted per profile).
 
 **Hourly breakdown** — Bar chart showing activity per hour with one column per profile. Rows span from first active hour to last.
 

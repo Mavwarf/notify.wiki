@@ -36,6 +36,7 @@ Set in the `"config"` block:
 | `cooldown_seconds` | int | `0` | Global cooldown duration in seconds |
 | `heartbeat_seconds` | int | `0` | Default heartbeat interval for `notify run` (0 = disabled) |
 | `output_lines` | int | `0` | Lines of command output to capture for `{output}` (0-1000) |
+| `shell_hook_threshold` | int | `0` | Default threshold (seconds) for `notify shell-hook install` (0 = use built-in 30s) |
 | `exit_codes` | object | `{}` | Map exit codes to action names (see below) |
 | `credentials` | object | `{}` | Global credentials for remote steps |
 
@@ -49,6 +50,7 @@ Set in the `"config"` block:
     "cooldown_seconds": 30,
     "heartbeat_seconds": 300,
     "output_lines": 10,
+    "shell_hook_threshold": 30,
     "exit_codes": {
       "0": "ready",
       "1": "error",

@@ -150,6 +150,17 @@ notify run webapp -- cargo build
 
 Exit code 0 triggers the `ready` action. Non-zero triggers `error`.
 
+## Shell hook — automatic notifications
+
+Instead of wrapping individual commands, install a shell hook once and every long-running command triggers a notification automatically:
+
+```bash
+notify shell-hook install              # Auto-detect shell, 30s threshold
+notify shell-hook install --threshold 60  # Custom threshold
+```
+
+Restart your shell (or `source ~/.bashrc` / `source ~/.zshrc`) and you're set. Any command taking longer than the threshold fires a notification when it finishes. See [Commands](Commands#shell-hook--automatic-shell-integration) for details.
+
 ## Next steps
 
 - [Configuration Reference](Configuration) — all config options
