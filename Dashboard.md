@@ -20,7 +20,7 @@ The dashboard has 6 tabs, switchable via clicking or keyboard shortcuts.
 
 ### Watch (Tab 1)
 
-<!-- TODO: screenshot of Watch tab -->
+![Watch tab](images/dashboard-watch.png)
 
 The default tab. Mirrors the terminal `history watch` output with live data refreshing every 2 seconds.
 
@@ -43,7 +43,7 @@ The default tab. Mirrors the terminal `history watch` output with live data refr
 
 ### History (Tab 2)
 
-<!-- TODO: screenshot of History tab -->
+![History tab](images/dashboard-history.png)
 
 Live-updating table of notification events, fed by Server-Sent Events (SSE). New entries appear in real-time.
 
@@ -55,7 +55,7 @@ Live-updating table of notification events, fed by Server-Sent Events (SSE). New
 
 ### Config (Tab 3)
 
-<!-- TODO: screenshot of Config tab -->
+![Config tab](images/dashboard-config.png)
 
 Read-only JSON view of the loaded config. Credentials are redacted to `"***"`.
 
@@ -63,7 +63,7 @@ Read-only JSON view of the loaded config. Credentials are redacted to `"***"`.
 
 ### Test (Tab 4)
 
-<!-- TODO: screenshot of Test tab -->
+![Test tab](images/dashboard-test.png)
 
 Dry-run interface. Pick a profile and action to see which steps would run without sending anything.
 
@@ -74,13 +74,13 @@ Dry-run interface. Pick a profile and action to see which steps would run withou
 
 ### Voice (Tab 5)
 
-<!-- TODO: screenshot of Voice tab -->
+![Voice tab](images/dashboard-voice.png)
 
 Say-step text frequencies from the event log. Shows rank, count, percentage, and the quoted text. Time-range dropdown filters by all time, 7, 30, or 90 days.
 
 ### Silent (Tab 6)
 
-<!-- TODO: screenshot of Silent tab -->
+![Silent tab](images/dashboard-silent.png)
 
 View and control silent mode from the dashboard.
 

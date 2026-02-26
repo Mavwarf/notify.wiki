@@ -19,7 +19,13 @@ Long-running terminal commands finish silently. `notify` gives you instant feedb
 - **Claude Code integration** — hooks for AI coding session notifications with stdin JSON injection
 - **Cross-platform** — Windows, macOS, Linux from a single Go binary
 
+## How I use it
+
+I built `notify` to manage multiple [Claude Code](https://docs.anthropic.com/en/docs/claude-code) sessions across virtual desktops. Each project gets its own profile — when Claude finishes, I hear *which* project is done and can switch straight to it. No more cycling through desktops to check on progress. **[Read the full story &rarr;](How-I-Use-Notify)**
+
 ## Quick start
+
+`notify` works immediately without any config file — built-in defaults provide `ready`, `error`, `done`, and `attention` actions using local sound and speech. Create a `notify-config.json` to customize.
 
 ```bash
 # Play a sound and speak "ready"
@@ -67,6 +73,7 @@ Voice step types (`discord_voice`, `telegram_voice`) require `ffmpeg` on PATH fo
 
 ## Wiki contents
 
+- **[How I Use Notify](How-I-Use-Notify)** — my real config, Claude Code hooks setup, and daily workflow
 - **[Getting Started](Getting-Started)** — first-time setup, creating your config, running your first notification
 - **[Configuration Reference](Configuration)** — full config file documentation with all options
 - **[Step Types](Step-Types)** — all 10 notification types with examples

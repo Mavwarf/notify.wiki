@@ -1,5 +1,21 @@
 # Getting Started
 
+## Zero-config quick start
+
+`notify` works out of the box without any config file. The built-in defaults provide four actions using local sound and speech:
+
+```bash
+notify ready       # success sound + "Default ready"
+notify error       # error sound + "Something went wrong with default"
+notify done        # blip sound + "Default done"
+notify attention   # alert sound + "Default needs your attention"
+```
+
+When no config file exists, a hint is printed to stderr:
+`notify: using built-in defaults (create notify-config.json to customize)`
+
+To customize notifications, create a config file as described below.
+
 ## Creating your first config
 
 Create a file called `notify-config.json`. The simplest config has one profile with one action:
