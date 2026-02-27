@@ -53,6 +53,8 @@ tail -f build.log | notify pipe --match "SUCCESS" done --match "FAIL" error
 
 Download the latest binary for your platform from [GitHub Releases](https://github.com/Mavwarf/notify/releases). Place it somewhere on your `PATH` and create a `notify-config.json` next to it.
 
+The release also includes **`notify-app`** — a native desktop wrapper (Wails/WebView2) for the dashboard. Available for Windows amd64, macOS amd64, and macOS arm64.
+
 ### From source
 
 ```bash
