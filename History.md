@@ -82,8 +82,10 @@ On first use, existing `notify.log` data is automatically migrated to the databa
 
 All commands — `history`, `dashboard`, `voice stats`, `history watch` — work identically regardless of backend. The [dashboard](Dashboard) Watch tab shows the active storage backend in the log stats line.
 
+**Scheduled reminders** (`--delay`, `--at`) arrived the same day, letting you set a timer for any notification — `notify --delay 10m ready` or `notify --at 14:30 boss attention`. The process sleeps in the foreground and fires the normal pipeline when the timer expires. Simple, cancellable with `Ctrl+C`, and composable with all existing flags.
+
 ## Where it stands today
 
-What started as `play-a-sound-when-done` is now a cross-platform notification engine: 12 [step types](Step-Types), a profile system with inheritance and auto-selection, a web [dashboard](Dashboard) with multi-range analytics, [AI-generated voices](AI-Voice-Generation), shell hooks, SQLite-backed event storage, and [Claude Code integration](Claude-Code-Integration) — all in a single Go binary with zero runtime dependencies.
+What started as `play-a-sound-when-done` is now a cross-platform notification engine: 12 [step types](Step-Types), a profile system with inheritance and auto-selection, a web [dashboard](Dashboard) with multi-range analytics, [AI-generated voices](AI-Voice-Generation), shell hooks, scheduled reminders, SQLite-backed event storage, and [Claude Code integration](Claude-Code-Integration) — all in a single Go binary with zero runtime dependencies.
 
 The full [command reference](Commands) covers everything available. The [examples page](Examples) has real-world configurations. And [How I Use Notify](How-I-Use-Notify) shows the daily workflow that drives all of this.

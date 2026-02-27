@@ -15,6 +15,8 @@ notify ready                    # "ready" from default profile
 notify webapp ready             # "ready" from webapp profile
 notify webapp done,attention    # "done" then "attention" from webapp
 notify -v 50 ready              # Override volume to 50%
+notify --delay 10m ready        # Remind me in 10 minutes
+notify --at 14:30 ready         # Fire at 2:30 PM today
 ```
 
 **Notification groups:** Comma-separated actions run in sequence. Each gets independent cooldown, logging, and execution. If one fails, the rest still run.
@@ -65,6 +67,31 @@ notify run -H 2m30s webapp -- cargo test   # Every 2.5 minutes
 ```
 
 Config-level default: `"heartbeat_seconds"` in the config block. CLI flag overrides config.
+
+---
+
+## Scheduled reminders (`--delay`, `--at`)
+
+Fire a notification after a delay or at a specific time. The process sleeps in the foreground, so you can cancel anytime with `Ctrl+C`.
+
+```bash
+notify --delay 10m ready           # Remind me in 10 minutes
+notify -D 1h boss attention        # Fire "attention" in 1 hour
+notify --at 14:30 ready            # Fire "ready" at 2:30 PM today
+notify -A 9:00AM boss done         # Fire at 9 AM (tomorrow if already past)
+```
+
+`--delay` accepts any Go duration (`5s`, `10m`, `1h30m`). `--at` accepts 24-hour (`14:30`) or 12-hour (`2:30PM`) formats. If the `--at` time has already passed today, it schedules for tomorrow.
+
+When the timer starts, a confirmation line is printed:
+
+```
+Reminder: ready in 9m59s (at 14:30)
+```
+
+`--delay` and `--at` cannot be used together — specifying both is a fatal error.
+
+These flags work with direct actions only (the `notify [profile] <action>` form), not with `run`, `pipe`, or other subcommands.
 
 ---
 
@@ -426,6 +453,8 @@ Print version, build date, and platform (e.g. `notify v0.2.26 (2026-02-26) windo
 | `--echo` | `-E` | Print summary of steps that ran |
 | `--cooldown` | `-C` | Enable per-action cooldown (rate limiting) |
 | `--heartbeat <dur>` | `-H` | Periodic notification during run mode (e.g. `5m`, `2m30s`) |
+| `--delay <dur>` | `-D` | Sleep before firing (e.g. `5s`, `10m`, `1h`) |
+| `--at <time>` | `-A` | Fire at a specific time (e.g. `14:30`, `2:30PM`; if past, fires tomorrow) |
 | `--port <1-65535>` | `-p` | Port for dashboard command (default: 8080) |
 | `--open` | `-O` | Open dashboard in a chromeless browser window |
 | `--pid <PID>` | | Process ID to watch (watch command) |

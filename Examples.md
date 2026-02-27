@@ -425,6 +425,24 @@ To remove:
 notify shell-hook uninstall
 ```
 
+## Scheduled reminders
+
+Set a timer to fire a notification later — useful for "remind me to check this" scenarios:
+
+```bash
+# Quick reminders
+notify --delay 5m ready                    # Remind in 5 minutes
+notify --delay 30m boss attention          # Fire "attention" in 30 minutes
+notify -D 2h done                          # Fire "done" in 2 hours
+
+# Schedule for a specific time
+notify --at 14:30 ready                    # Fire at 2:30 PM today
+notify -A 9:00AM boss done                 # Fire at 9 AM (tomorrow if past)
+notify --at 17:00 boss done,attention      # Fire multiple actions at 5 PM
+```
+
+The process sleeps in the foreground — `Ctrl+C` cancels cleanly. Combine with `--log` to record the reminder in the event log, or `--echo` to see which steps fired.
+
 ## PID watch — retroactive monitoring
 
 Forgot to wrap a command with `notify run`? Attach a notification to an already-running process:

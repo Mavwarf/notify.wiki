@@ -161,6 +161,17 @@ notify shell-hook install --threshold 60  # Custom threshold
 
 Restart your shell (or `source ~/.bashrc` / `source ~/.zshrc`) and you're set. Any command taking longer than the threshold fires a notification when it finishes. See [Commands](Commands#shell-hook--automatic-shell-integration) for details.
 
+## Scheduled reminders
+
+Set a timer to fire a notification later:
+
+```bash
+notify --delay 10m ready        # Remind me in 10 minutes
+notify --at 14:30 boss done     # Fire at 2:30 PM today
+```
+
+The process sleeps in the foreground — cancel anytime with `Ctrl+C`. See [Commands](Commands#scheduled-reminders---delay---at) for details.
+
 ## Next steps
 
 - [Configuration Reference](Configuration) — all config options
