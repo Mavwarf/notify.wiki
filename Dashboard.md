@@ -115,9 +115,9 @@ Click any profile name anywhere in the dashboard to open a detail modal showing:
 
 Press `S` to toggle screenshot mode, which replaces real profile names with fake ones (project-alpha, project-beta, etc.) across all tabs. Useful for documentation and blog posts. The name mapping persists in `localStorage`.
 
-## Dark/light theme
+## Color schemes
 
-Sun/moon toggle in the header. Preference is saved to `localStorage`. Dark is the default.
+Theme button in the header cycles through 6 color schemes: Dark (default), Light, Nord, Dracula, Solarized Dark, and Gruvbox Dark. Preference is saved to `localStorage`.
 
 ## API endpoints
 
