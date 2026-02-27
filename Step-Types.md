@@ -108,6 +108,8 @@ Desktop notification popup.
 
 **Platform:** Windows (PowerShell), macOS (AppleScript), Linux (`notify-send`).
 
+**Windows enhancements:** Toasts display a green app icon and "via notify" attribution text. When a profile has `"desktop": N` configured, a "Desktop N" action button appears on the toast for virtual desktop switching.
+
 ---
 
 ## discord

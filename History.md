@@ -68,8 +68,10 @@ The Watch tab grew beyond single-day views. **Range selectors** (Day / Week / Mo
 
 The [dashboard](Dashboard) went from "what happened today" to "how has my workflow looked this week/month/year" — turning notification data into genuine productivity insights.
 
+**Enhanced toast notifications** arrived the same day: Windows toasts now display a programmatically generated app icon (green circle, white "N") and "via notify" attribution text. [Desktop switching](Configuration#virtual-desktop-switching) moved from a whole-toast click to an explicit "Desktop N" action button, preventing accidental switches. Under the hood, the toast notifier switched to PowerShell's registered App User Model ID to fix a Windows issue where banners were silently dropped after extended use.
+
 ## Where it stands today
 
-What started as `play-a-sound-when-done` is now a cross-platform notification engine: 10 [step types](Step-Types), a profile system with inheritance and auto-selection, a web [dashboard](Dashboard) with multi-range analytics, [AI-generated voices](AI-Voice-Generation), shell hooks, and [Claude Code integration](Claude-Code-Integration) — all in a single Go binary with zero dependencies.
+What started as `play-a-sound-when-done` is now a cross-platform notification engine: 12 [step types](Step-Types), a profile system with inheritance and auto-selection, a web [dashboard](Dashboard) with multi-range analytics, [AI-generated voices](AI-Voice-Generation), shell hooks, and [Claude Code integration](Claude-Code-Integration) — all in a single Go binary with zero dependencies.
 
 The full [command reference](Commands) covers everything available. The [examples page](Examples) has real-world configurations. And [How I Use Notify](How-I-Use-Notify) shows the daily workflow that drives all of this.
