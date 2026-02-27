@@ -164,6 +164,6 @@ Restart your shell (or `source ~/.bashrc` / `source ~/.zshrc`) and you're set. A
 ## Next steps
 
 - [Configuration Reference](Configuration) — all config options
-- [Step Types](Step-Types) — all 10 notification types
+- [Step Types](Step-Types) — all 12 notification types
 - [Commands](Commands) — full CLI reference
 - [Examples](Examples) — real-world setups

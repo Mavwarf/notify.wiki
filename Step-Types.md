@@ -1,19 +1,19 @@
 # Step Types
 
-Notify supports 11 step types. Each step is a single unit of work within an action.
+Notify supports 12 step types. Each step is a single unit of work within an action.
 
 ## Execution model
 
 Steps are divided into two categories based on their execution model:
 
 - **Sequential (audio pipeline):** `sound` and `say` run one after another in the order they appear. They share the audio output device and cannot overlap.
-- **Parallel (remote/local):** `toast`, `discord`, `discord_voice`, `slack`, `telegram`, `telegram_audio`, `telegram_voice`, `webhook`, and `plugin` all fire in parallel immediately when the action starts.
+- **Parallel (remote/local):** `toast`, `discord`, `discord_voice`, `slack`, `telegram`, `telegram_audio`, `telegram_voice`, `webhook`, `plugin`, and `mqtt` all fire in parallel immediately when the action starts.
 
 This means a toast popup appears at the same time a sound starts playing, and remote messages are sent concurrently.
 
 ## Retry behavior
 
-Remote step types (`discord`, `discord_voice`, `slack`, `telegram`, `telegram_audio`, `telegram_voice`, `webhook`) automatically retry once after a 2-second delay if the network call fails. Only the HTTP send is retried — local prep work like TTS rendering is not repeated.
+Remote step types (`discord`, `discord_voice`, `slack`, `telegram`, `telegram_audio`, `telegram_voice`, `webhook`, `mqtt`) automatically retry once after a 2-second delay if the network call fails. Only the HTTP send (or MQTT publish) is retried — local prep work like TTS rendering is not repeated.
 
 ## When conditions
 
@@ -280,3 +280,39 @@ The command receives NOTIFY_* environment variables (NOTIFY_PROFILE, NOTIFY_HOST
 **No retry:** Unlike remote steps, plugins do not auto-retry (they may have side effects).
 
 See [Plugins](Plugins) for detailed documentation and use cases.
+
+---
+
+## mqtt
+
+Publish a message to an MQTT broker topic. Ideal for home automation — flash a desk light when a build finishes, trigger Home Assistant automations, or update status displays.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `type` | yes | `"mqtt"` |
+| `broker` | yes | Broker URL (`tcp://host:port` or `ssl://host:port`) |
+| `topic` | yes | MQTT topic to publish to |
+| `text` | yes | Message payload (supports template variables) |
+| `qos` | no | QoS level: 0 (at most once, default), 1 (at least once), or 2 (exactly once) |
+| `retain` | no | Retain message on broker for new subscribers (default: `false`) |
+| `when` | no | When condition |
+
+**Optional credentials:** `mqtt_username` and `mqtt_password` in credentials (global or per-profile). Many local brokers accept anonymous connections.
+
+```json
+{ "type": "mqtt", "broker": "tcp://localhost:1883", "topic": "notify/builds", "text": "{profile} — {command} finished in {duration}" }
+```
+
+```json
+{
+  "type": "mqtt",
+  "broker": "tcp://homeassistant.local:1883",
+  "topic": "homeassistant/light/desk/set",
+  "text": "ON",
+  "retain": true,
+  "qos": 1,
+  "when": "afk"
+}
+```
+
+Uses the Eclipse Paho MQTT client library. Each invocation creates a fresh connection (connect → publish → disconnect), matching the stateless webhook pattern. A 5-second connect timeout prevents hangs if the broker is unreachable.

@@ -1,12 +1,12 @@
 # notify
 
-**A single-binary, zero-dependency notification engine for the command line.** Chain sounds, speech, toast popups, Discord, Slack, Telegram, and webhooks into pipelines — all configured in one JSON file.
+**A single-binary, zero-dependency notification engine for the command line.** Chain sounds, speech, toast popups, Discord, Slack, Telegram, webhooks, and MQTT into pipelines — all configured in one JSON file.
 
 Long-running terminal commands finish silently. `notify` gives you instant feedback through the right channel: a chime when you're at your desk, a Discord ping when you're away.
 
 ## Feature highlights
 
-- **11 step types** — sound, say (TTS), toast, Discord, Discord voice, Slack, Telegram, Telegram audio, Telegram voice, webhook, plugin
+- **12 step types** — sound, say (TTS), toast, Discord, Discord voice, Slack, Telegram, Telegram audio, Telegram voice, webhook, plugin, MQTT
 - **Profile system** — per-project configs with inheritance, aliases, and auto-selection by directory
 - **Web dashboard** — local UI with live watch, history, config viewer, dry-run testing, and charts
 - **AFK detection** — different notifications when present vs away from keyboard
@@ -80,7 +80,7 @@ Voice step types (`discord_voice`, `telegram_voice`) require `ffmpeg` on PATH fo
 - **[History](History)** — how notify grew from a simple sound player to a full notification engine
 - **[Getting Started](Getting-Started)** — first-time setup, creating your config, running your first notification
 - **[Configuration Reference](Configuration)** — full config file documentation with all options
-- **[Step Types](Step-Types)** — all 11 notification types with examples
+- **[Step Types](Step-Types)** — all 12 notification types with examples
 - **[Plugins](Plugins)** — run external commands/scripts as notification steps
 - **[Template Variables](Template-Variables)** — all placeholders for dynamic text
 - **[Commands](Commands)** — complete CLI reference

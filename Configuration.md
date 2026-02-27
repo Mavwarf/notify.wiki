@@ -68,7 +68,9 @@ Set in the `"config"` block:
       "slack_webhook": "$SLACK_WEBHOOK",
       "telegram_token": "$TELEGRAM_TOKEN",
       "telegram_chat_id": "$TELEGRAM_CHAT_ID",
-      "openai_api_key": "$OPENAI_API_KEY"
+      "openai_api_key": "$OPENAI_API_KEY",
+      "mqtt_username": "$MQTT_USER",
+      "mqtt_password": "$MQTT_PASS"
     }
   }
 }
@@ -85,6 +87,8 @@ Credentials for remote notification services are set in the `credentials` object
 | `telegram_token` | `telegram`, `telegram_audio`, `telegram_voice` steps |
 | `telegram_chat_id` | `telegram`, `telegram_audio`, `telegram_voice` steps |
 | `openai_api_key` | AI voice generation (`notify voice generate`, `notify voice test`) |
+| `mqtt_username` | `mqtt` steps (optional — many brokers accept anonymous connections) |
+| `mqtt_password` | `mqtt` steps (optional) |
 
 ### Environment variable expansion
 
