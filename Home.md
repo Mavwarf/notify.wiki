@@ -77,6 +77,7 @@ Voice step types (`discord_voice`, `telegram_voice`) require `ffmpeg` on PATH fo
 ## Wiki contents
 
 - **[How I Use Notify](How-I-Use-Notify)** — my real config, Claude Code hooks setup, and daily workflow
+- **[History](History)** — how notify grew from a simple sound player to a full notification engine
 - **[Getting Started](Getting-Started)** — first-time setup, creating your config, running your first notification
 - **[Configuration Reference](Configuration)** — full config file documentation with all options
 - **[Step Types](Step-Types)** — all 10 notification types with examples

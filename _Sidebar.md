@@ -1,6 +1,7 @@
 **[Home](Home)**
 
 - [How I Use Notify](How-I-Use-Notify)
+- [History](History)
 
 **Getting Started**
 - [First-Time Setup](Getting-Started)
