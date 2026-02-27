@@ -14,6 +14,8 @@ The `--open` flag opens the dashboard in Edge or Chrome's `--app` mode (no addre
 
 Config is loaded once at startup. The server binds to localhost only. Press `Ctrl+C` to stop.
 
+If the server restarts (e.g., after upgrading the binary), the dashboard automatically reloads when the SSE connection reconnects — no manual refresh needed to pick up new frontend changes.
+
 ## Tabs
 
 The dashboard has 6 tabs, switchable via clicking or keyboard shortcuts.

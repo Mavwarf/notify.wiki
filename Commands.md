@@ -243,6 +243,7 @@ Manage and view the notification event log. Requires logging enabled (`--log` fl
 | `history summary [days\|all]` | Aggregated counts per day (default: 7 days) |
 | `history watch` | Live dashboard with summary + hourly breakdown |
 | `history export [days]` | Export entries as JSON (default: all) |
+| `history remove <profile>` | Remove all entries for a specific profile |
 | `history clean [days]` | Remove entries older than N days (no arg = clear all) |
 | `history clear` | Delete the entire log file |
 
