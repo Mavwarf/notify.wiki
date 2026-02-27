@@ -16,6 +16,7 @@ Long-running terminal commands finish silently. `notify` gives you instant feedb
 - **Pipe mode** — trigger notifications from stdin streams with pattern matching
 - **Template variables** — `{profile}`, `{duration}`, `{time}`, `{hostname}`, and more
 - **AI voice generation** — pre-generate high-quality OpenAI TTS voices for frequently used messages, cached for instant playback
+- **SQLite storage** — indexed event log with auto-migration from flat file; falls back to file mode if needed
 - **Event logging** — full history with summary tables, hourly breakdowns, and JSON export
 - **Cooldown** — rate limiting to prevent notification spam from watch loops
 - **Silent mode** — temporarily suppress all notifications

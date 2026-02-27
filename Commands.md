@@ -245,7 +245,7 @@ Manage and view the notification event log. Requires logging enabled (`--log` fl
 | `history export [days]` | Export entries as JSON (default: all) |
 | `history remove <profile>` | Remove all entries for a specific profile |
 | `history clean [days]` | Remove entries older than N days (no arg = clear all) |
-| `history clear` | Delete the entire log file |
+| `history clear` | Delete all log data |
 
 ### history watch
 
@@ -400,7 +400,7 @@ Print version, build date, and platform (e.g. `notify v0.2.26 (2026-02-26) windo
 | `--volume <0-100>` | `-v` | Override playback volume |
 | `--config <path>` | `-c` | Path to notify-config.json |
 | `--match <pat> <action>` | `-M` | Select action by output pattern (repeatable, run/pipe mode) |
-| `--log` | `-L` | Write invocation to event log |
+| `--log` | `-L` | Write invocation to the event log |
 | `--echo` | `-E` | Print summary of steps that ran |
 | `--cooldown` | `-C` | Enable per-action cooldown (rate limiting) |
 | `--heartbeat <dur>` | `-H` | Periodic notification during run mode (e.g. `5m`, `2m30s`) |

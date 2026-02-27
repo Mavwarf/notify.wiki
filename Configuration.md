@@ -37,6 +37,7 @@ Set in the `"config"` block:
 | `heartbeat_seconds` | int | `0` | Default heartbeat interval for `notify run` (0 = disabled) |
 | `output_lines` | int | `0` | Lines of command output to capture for `{output}` (0-1000) |
 | `shell_hook_threshold` | int | `0` | Default threshold (seconds) for `notify shell-hook install` (0 = use built-in 30s) |
+| `storage` | string | `"sqlite"` | Event log backend: `"sqlite"` (indexed SQL) or `"file"` (flat text file) |
 | `exit_codes` | object | `{}` | Map exit codes to action names (see below) |
 | `openai_voice` | object | `{}` | AI voice generation settings (see below) |
 | `credentials` | object | `{}` | Global credentials for remote steps |
@@ -283,6 +284,23 @@ Cached WAV files are stored in the data directory (`~/.config/notify/voice-cache
 Only fully static messages can be pre-generated. Messages containing runtime-dependent variables like `{duration}`, `{time}`, `{command}`, or `{output}` fall back to system TTS.
 
 See [Commands — voice](Commands#voice--ai-voice-generation) for CLI usage.
+
+## Storage backend (`storage`)
+
+The event log backend controls how notification history is stored. SQLite is the default — it provides indexed queries for faster history, dashboard, and voice statistics. The flat file backend is available as a fallback.
+
+```json
+"storage": "sqlite"
+```
+
+| Value | Description |
+|-------|-------------|
+| `"sqlite"` (default) | SQLite database (`notify.db` in data directory). Indexed queries, WAL mode for concurrent reads. |
+| `"file"` | Flat text file (`notify.log` in data directory). Simple append-only format. |
+
+On first use with SQLite, existing `notify.log` data is automatically migrated to the database. The original file is renamed to `notify.log.migrated`. If SQLite fails to open (e.g., filesystem permissions), notify falls back to file mode with a warning on stderr.
+
+All commands — `history`, `dashboard`, `voice stats` — work identically regardless of backend. The dashboard's Watch tab shows the active backend in the log stats line.
 
 ## Config validation
 

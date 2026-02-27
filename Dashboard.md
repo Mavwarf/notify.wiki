@@ -39,7 +39,7 @@ The default tab. Mirrors the terminal `history watch` output with live data that
 
 **Activity timeline** — Heatmap with one row per profile and cells for each hour. Opacity indicates intensity.
 
-**Log file stats** — Compact info line showing total entry count, file size, and date range.
+**Log stats** — Compact info line showing total entry count, storage size, date range, and active storage backend (SQLite or File).
 
 **Day navigation** — Previous/next/today buttons to view different dates. Also accepts `?date=YYYY-MM-DD` in the URL.
 

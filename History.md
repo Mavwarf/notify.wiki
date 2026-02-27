@@ -70,8 +70,20 @@ The [dashboard](Dashboard) went from "what happened today" to "how has my workfl
 
 **Enhanced toast notifications** arrived the same day: Windows toasts now display a programmatically generated app icon (green circle, white "N") and "via notify" attribution text. [Desktop switching](Configuration#virtual-desktop-switching) moved from a whole-toast click to an explicit "Desktop N" action button, preventing accidental switches. Under the hood, the toast notifier switched to PowerShell's registered App User Model ID to fix a Windows issue where banners were silently dropped after extended use.
 
+## Day 11 — SQLite storage backend (Feb 27)
+
+The event log outgrew its flat file. With thousands of entries, every `history summary`, `dashboard` load, and `voice stats` query scanned the entire file line by line. The fix: a **pluggable storage interface** with two backends.
+
+The `Store` interface abstracts all event log operations — writing, querying, maintenance. `FileStore` wraps the original flat file. `SQLiteStore` uses an indexed SQLite database (via `modernc.org/sqlite`, a pure-Go driver — no C compiler or DLLs needed). The config option `"storage": "sqlite"` (default) or `"file"` selects the backend.
+
+SQLite brings indexed queries on timestamps and profiles, WAL mode for concurrent dashboard reads during notification writes, and CASCADE deletes for clean maintenance. The two-table schema separates events from step details — most queries only touch the events table.
+
+On first use, existing `notify.log` data is automatically migrated to the database in a single transaction. The original file is renamed to `notify.log.migrated`. If SQLite fails to open, notify falls back to file mode with a stderr warning — no data loss, no broken workflows.
+
+All commands — `history`, `dashboard`, `voice stats`, `history watch` — work identically regardless of backend. The [dashboard](Dashboard) Watch tab shows the active storage backend in the log stats line.
+
 ## Where it stands today
 
-What started as `play-a-sound-when-done` is now a cross-platform notification engine: 12 [step types](Step-Types), a profile system with inheritance and auto-selection, a web [dashboard](Dashboard) with multi-range analytics, [AI-generated voices](AI-Voice-Generation), shell hooks, and [Claude Code integration](Claude-Code-Integration) — all in a single Go binary with zero dependencies.
+What started as `play-a-sound-when-done` is now a cross-platform notification engine: 12 [step types](Step-Types), a profile system with inheritance and auto-selection, a web [dashboard](Dashboard) with multi-range analytics, [AI-generated voices](AI-Voice-Generation), shell hooks, SQLite-backed event storage, and [Claude Code integration](Claude-Code-Integration) — all in a single Go binary with zero runtime dependencies.
 
 The full [command reference](Commands) covers everything available. The [examples page](Examples) has real-world configurations. And [How I Use Notify](How-I-Use-Notify) shows the daily workflow that drives all of this.
