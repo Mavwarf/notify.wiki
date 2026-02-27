@@ -24,7 +24,7 @@ The dashboard has 6 tabs, switchable via clicking or keyboard shortcuts.
 
 ![Watch tab](images/dashboard-watch.png)
 
-The default tab. Mirrors the terminal `history watch` output with live data refreshing every 2 seconds.
+The default tab. Mirrors the terminal `history watch` output with live data that updates in real time via SSE.
 
 **Summary table** — Per-profile/action counts with:
 - Execution and skipped counts

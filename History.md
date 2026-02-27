@@ -46,7 +46,7 @@ Real workflows aren't always a single command. **Pipe mode** (`notify pipe`) rea
 
 The terminal dashboard was useful, but limited. The [web dashboard](Dashboard) (`notify dashboard --open`) replaced it with a full local UI: six tabs covering live watch, event history, config viewer, dry-run testing, voice statistics, and silent mode control.
 
-The **Watch tab** became the always-open companion — summary tables, donut charts, bar charts, activity timeline heatmaps, and approximate time-spent tracking, all auto-refreshing every 2 seconds. Clickable profile names open a detail modal showing the full step pipeline. **Day navigation** lets you browse past activity. Keyboard shortcuts (`1`–`6` for tabs, arrows for navigation, `s` for screenshot mode) keep everything fast.
+The **Watch tab** became the always-open companion — summary tables, donut charts, bar charts, activity timeline heatmaps, and approximate time-spent tracking, all updating in real time via SSE. Clickable profile names open a detail modal showing the full step pipeline. **Day navigation** lets you browse past activity. Keyboard shortcuts (`1`–`6` for tabs, arrows for navigation, `s` for screenshot mode) keep everything fast.
 
 The **History tab** gets live events via SSE, with filtering by profile and event kind plus CSV/JSON export. **Test tab** provides a visual dry-run interface. The `--open` flag launches it in a chromeless browser window that feels like a native app.
 
