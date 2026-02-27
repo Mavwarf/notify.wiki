@@ -38,6 +38,7 @@ Set in the `"config"` block:
 | `output_lines` | int | `0` | Lines of command output to capture for `{output}` (0-1000) |
 | `shell_hook_threshold` | int | `0` | Default threshold (seconds) for `notify shell-hook install` (0 = use built-in 30s) |
 | `storage` | string | `"sqlite"` | Event log backend: `"sqlite"` (indexed SQL) or `"file"` (flat text file) |
+| `retention_days` | int | `0` | Auto-prune log entries older than N days after every write (0 = keep forever) |
 | `exit_codes` | object | `{}` | Map exit codes to action names (see below) |
 | `openai_voice` | object | `{}` | AI voice generation settings (see below) |
 | `credentials` | object | `{}` | Global credentials for remote steps |
@@ -53,6 +54,7 @@ Set in the `"config"` block:
     "heartbeat_seconds": 300,
     "output_lines": 10,
     "shell_hook_threshold": 30,
+    "retention_days": 0,
     "exit_codes": {
       "0": "ready",
       "1": "error",
@@ -302,6 +304,24 @@ On first use with SQLite, existing `notify.log` data is automatically migrated t
 
 All commands — `history`, `dashboard`, `voice stats` — work identically regardless of backend. The dashboard's Watch tab shows the active backend in the log stats line.
 
+## Log retention (`retention_days`)
+
+Automatically prune old event log entries after every write operation. Off by default — set to a positive number of days to enable.
+
+```json
+"retention_days": 30
+```
+
+| Value | Behavior |
+|-------|----------|
+| `0` (default) | Keep everything, no auto-cleanup |
+| `30` | Keep one month of history |
+| `7` | Keep one week of history |
+
+Cleanup runs after each write (Log, LogCooldown, LogCooldownRecord, LogSilent). SQLite uses an indexed DELETE (fast). FileStore rewrites the file, but writes are infrequent so this is fine.
+
+Manual cleanup via `notify history clean <days>` still works independently of this setting.
+
 ## Config validation
 
 Run `notify config validate` to check for errors without executing. Validation catches:
@@ -331,6 +351,7 @@ All problems are collected into a single multi-line error for easy fixing.
     "cooldown_seconds": 30,
     "heartbeat_seconds": 300,
     "output_lines": 5,
+    "retention_days": 30,
     "exit_codes": {
       "0": "ready",
       "130": "cancelled"
