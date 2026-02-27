@@ -227,6 +227,8 @@ notify dashboard --port 3000      # Custom port
 notify dashboard --open           # Launch in chromeless browser window
 ```
 
+The dashboard includes a `/api/trigger` REST endpoint for firing notifications via HTTP — useful for Claude Code hooks, scripts, or any tool that can make HTTP requests. See [Dashboard — REST trigger API](Dashboard#rest-trigger-api) for details.
+
 See [Dashboard](Dashboard) for full documentation.
 
 ---

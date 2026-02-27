@@ -125,6 +125,7 @@ The dashboard exposes these JSON API endpoints (all localhost only):
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
+| `/api/trigger` | GET/POST | Fire a notification. See [REST trigger API](#rest-trigger-api) below |
 | `/api/config` | GET | Config JSON with credentials redacted |
 | `/api/history` | GET | Recent log entries |
 | `/api/summary` | GET | Aggregated daily counts |
@@ -135,3 +136,62 @@ The dashboard exposes these JSON API endpoints (all localhost only):
 | `/api/stats` | GET | Log file metadata (count, size, date range) |
 | `/api/voice` | GET | Say-step text frequencies. Optional `?days=N` |
 | `/api/silent` | GET/POST | Silent mode status (GET) and control (POST) |
+
+## REST trigger API
+
+The `/api/trigger` endpoint fires notifications via HTTP request — no need to spawn a new `notify.exe` process. When the dashboard (or `notify-app`) is already running with config loaded and eventlog open, this gives you zero-startup-overhead notifications.
+
+### Parameters
+
+Accepts both **GET** (query params) and **POST** (JSON body):
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `action` | string | *(required)* | Action name to fire |
+| `profile` | string | `"default"` | Profile name |
+| `volume` | int | config default | Volume override (0-100) |
+| `log` | bool | `true` | Write execution to event log |
+
+### Examples
+
+```bash
+# GET — query params
+curl "http://127.0.0.1:8080/api/trigger?action=ready"
+curl "http://127.0.0.1:8080/api/trigger?profile=boss&action=done&volume=50"
+curl "http://127.0.0.1:8080/api/trigger?action=ready&log=false"
+
+# POST — JSON body
+curl -X POST http://127.0.0.1:8080/api/trigger -d '{"action":"ready"}'
+curl -X POST http://127.0.0.1:8080/api/trigger -d '{"profile":"boss","action":"done","volume":80}'
+```
+
+For `notify-app`, use port 8811 (default) instead of 8080.
+
+### Response
+
+Success:
+```json
+{"ok": true, "profile": "default", "action": "ready", "steps_run": 3, "steps_total": 5}
+```
+
+Error:
+```json
+{"ok": false, "error": "unknown action: foo"}
+```
+
+When silent mode is active or cooldown triggers, the response is `ok: true` with `steps_run` and `steps_total` omitted (no steps executed).
+
+### Execution flow
+
+The handler mirrors the full CLI execution pipeline:
+
+1. Parse request (GET query params or POST JSON body)
+2. Silent mode check — early exit if active, logged as silenced
+3. Profile + action resolution via `config.Resolve()` (falls back to `default`)
+4. Cooldown check — skip if within cooldown window
+5. AFK detection — idle time vs configured threshold
+6. Credential merging — global + profile-level credentials
+7. Template variable expansion (`{profile}`, `{time}`, `{date}`, `{hostname}`)
+8. Step filtering by `when` conditions (afk, present, hours, etc.)
+9. Step execution via `runner.Execute()`
+10. Cooldown recording and event logging

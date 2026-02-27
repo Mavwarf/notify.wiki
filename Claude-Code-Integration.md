@@ -212,6 +212,60 @@ With match rules and profile inheritance, one config handles all your projects:
 
 Each project gets its own spoken name (`{Profile}` expands to "Webapp", "Api", "Ml") while sharing the same notification pipeline. You hear *which* project finished and can switch directly to it.
 
+## REST trigger API (zero-latency alternative)
+
+When `notify dashboard` or `notify-app` is already running, you can use the `/api/trigger` endpoint instead of spawning a new `notify.exe` process. This eliminates process startup overhead — the config and eventlog are already loaded.
+
+### Hook setup with curl
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s http://127.0.0.1:8811/api/trigger?action=done",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s http://127.0.0.1:8811/api/trigger?action=attention",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Use port 8811 for `notify-app` or 8080 for `notify dashboard` (or whatever `--port` you set).
+
+To specify a profile: `curl -s "http://127.0.0.1:8811/api/trigger?profile=webapp&action=done"`
+
+### CLI vs REST trigger
+
+| | CLI (`notify done`) | REST (`curl .../api/trigger?action=done`) |
+|---|---|---|
+| **Startup** | Loads config + opens eventlog each time | Already loaded in dashboard |
+| **Process** | Spawns new `notify.exe` | Single HTTP request |
+| **Stdin JSON** | Auto-detected (`{claude_message}`, etc.) | Not available (no stdin) |
+| **Profile auto-select** | Match rules by working directory | Explicit `profile` param |
+
+Use CLI hooks when you need stdin JSON injection (`{claude_message}`, `{claude_hook}`). Use REST trigger when you want minimal latency and don't need Claude's message text in notifications.
+
+See [Dashboard — REST trigger API](Dashboard#rest-trigger-api) for full parameter reference and response format.
+
 ## Tips
 
 - Use `notify dashboard --open` to monitor all your projects in a single view
