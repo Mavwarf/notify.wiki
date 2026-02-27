@@ -512,3 +512,51 @@ tail -f app.log | notify pipe --match "ERROR" error --match "DEPLOY" ready --mat
 ```
 
 First substring match wins. If no pattern matches in run mode, falls back to exit code resolution.
+
+## Plugin integrations
+
+Use the `plugin` step type to integrate with external tools via shell commands. See [Plugins](Plugins) for full documentation.
+
+### Smart desk light
+
+Flash a WLED light strip when a build finishes:
+
+```json
+"ready": {
+  "steps": [
+    { "type": "sound", "sound": "success" },
+    { "type": "plugin", "command": "curl -s 'http://wled-desk/json/state' -d '{\"on\":true,\"bri\":128,\"seg\":[{\"col\":[[0,255,0]]}]}'", "timeout": 5 }
+  ]
+}
+```
+
+### ntfy.sh mobile push
+
+Push to your phone when you're away:
+
+```json
+"ready": {
+  "steps": [
+    { "type": "sound", "sound": "success" },
+    {
+      "type": "plugin",
+      "command": "curl -s -d \"$NOTIFY_TEXT\" -H \"Title: $NOTIFY_PROFILE\" ntfy.sh/my-builds",
+      "text": "Build finished in {duration}",
+      "when": "afk"
+    }
+  ]
+}
+```
+
+### SQLite logging
+
+Record every notification to a local database:
+
+```json
+{
+  "type": "plugin",
+  "command": "sqlite3 ~/notify-log.db \"INSERT INTO events(profile,text,time) VALUES('$NOTIFY_PROFILE','$NOTIFY_TEXT','$NOTIFY_TIME')\"",
+  "text": "{Profile} ready",
+  "timeout": 5
+}
+```

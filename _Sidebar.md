@@ -9,6 +9,7 @@
 
 **Reference**
 - [Step Types](Step-Types)
+- [Plugins](Plugins)
 - [Template Variables](Template-Variables)
 - [Commands](Commands)
 

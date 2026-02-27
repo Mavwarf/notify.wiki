@@ -1,13 +1,13 @@
 # Step Types
 
-Notify supports 10 step types. Each step is a single unit of work within an action.
+Notify supports 11 step types. Each step is a single unit of work within an action.
 
 ## Execution model
 
 Steps are divided into two categories based on their execution model:
 
 - **Sequential (audio pipeline):** `sound` and `say` run one after another in the order they appear. They share the audio output device and cannot overlap.
-- **Parallel (remote/local):** `toast`, `discord`, `discord_voice`, `slack`, `telegram`, `telegram_audio`, `telegram_voice`, and `webhook` all fire in parallel immediately when the action starts.
+- **Parallel (remote/local):** `toast`, `discord`, `discord_voice`, `slack`, `telegram`, `telegram_audio`, `telegram_voice`, `webhook`, and `plugin` all fire in parallel immediately when the action starts.
 
 This means a toast popup appears at the same time a sound starts playing, and remote messages are sent concurrently.
 
@@ -246,3 +246,37 @@ Default `Content-Type` is `text/plain`. Headers support `$VAR` / `${VAR}` enviro
 ```
 
 URL and headers are defined on the step itself (not in credentials), so one config can target multiple endpoints.
+
+---
+
+## plugin
+
+Run an external command or script. Enables integration with any tool without modifying the binary.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `type` | yes | `"plugin"` |
+| `command` | yes | Shell command to execute (`sh -c` on Unix, `cmd /C` on Windows) |
+| `text` | no | Text passed as NOTIFY_TEXT env var (supports template variables) |
+| `timeout` | no | Timeout in seconds (default: 10, set 0 for no limit) |
+| `when` | no | When condition |
+
+The command receives NOTIFY_* environment variables (NOTIFY_PROFILE, NOTIFY_HOSTNAME, NOTIFY_TIME, NOTIFY_DATE, and optionally NOTIFY_TEXT, NOTIFY_COMMAND, NOTIFY_DURATION, etc.). The `command` field is NOT template-expanded — dynamic data passes exclusively via env vars to prevent shell injection.
+
+```json
+{ "type": "plugin", "command": "curl -s -X PUT http://desk-light/on", "timeout": 5 }
+```
+
+```json
+{
+  "type": "plugin",
+  "command": "curl -s -d \"$NOTIFY_TEXT\" ntfy.sh/my-builds",
+  "text": "{Profile} finished in {duration}",
+  "timeout": 10,
+  "when": "afk"
+}
+```
+
+**No retry:** Unlike remote steps, plugins do not auto-retry (they may have side effects).
+
+See [Plugins](Plugins) for detailed documentation and use cases.

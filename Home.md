@@ -6,7 +6,7 @@ Long-running terminal commands finish silently. `notify` gives you instant feedb
 
 ## Feature highlights
 
-- **10 step types** — sound, say (TTS), toast, Discord, Discord voice, Slack, Telegram, Telegram audio, Telegram voice, webhook
+- **11 step types** — sound, say (TTS), toast, Discord, Discord voice, Slack, Telegram, Telegram audio, Telegram voice, webhook, plugin
 - **Profile system** — per-project configs with inheritance, aliases, and auto-selection by directory
 - **Web dashboard** — local UI with live watch, history, config viewer, dry-run testing, and charts
 - **AFK detection** — different notifications when present vs away from keyboard
@@ -80,7 +80,8 @@ Voice step types (`discord_voice`, `telegram_voice`) require `ffmpeg` on PATH fo
 - **[History](History)** — how notify grew from a simple sound player to a full notification engine
 - **[Getting Started](Getting-Started)** — first-time setup, creating your config, running your first notification
 - **[Configuration Reference](Configuration)** — full config file documentation with all options
-- **[Step Types](Step-Types)** — all 10 notification types with examples
+- **[Step Types](Step-Types)** — all 11 notification types with examples
+- **[Plugins](Plugins)** — run external commands/scripts as notification steps
 - **[Template Variables](Template-Variables)** — all placeholders for dynamic text
 - **[Commands](Commands)** — complete CLI reference
 - **[AI Voice Generation](AI-Voice-Generation)** — OpenAI TTS setup, caching, and voice commands
