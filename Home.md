@@ -10,6 +10,7 @@ Long-running terminal commands finish silently. `notify` gives you instant feedb
 - **Profile system** — per-project configs with inheritance, aliases, and auto-selection by directory
 - **Web dashboard** — local UI with live watch, history, config viewer, dry-run testing, and charts
 - **AFK detection** — different notifications when present vs away from keyboard
+- **Duration-based escalation** — `"long:5m"` fires steps only when the command exceeded a time threshold
 - **Command wrapper** — `notify run -- make build` with exit code mapping, output capture, and heartbeat
 - **Shell hook** — `notify shell-hook install` for automatic notifications on long-running commands (bash/zsh/PowerShell)
 - **PID watch** — `notify watch --pid 12345` to retroactively monitor a running process

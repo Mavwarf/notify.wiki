@@ -113,9 +113,10 @@ notify wa ready
 notify a ready
 ```
 
-## Long build monitoring (heartbeat + AFK)
+## Long build monitoring (heartbeat + AFK + escalation)
 
-For builds that take 30+ minutes, heartbeat confirms things haven't hung:
+For builds that take 30+ minutes, heartbeat confirms things haven't hung.
+Use `"long:DURATION"` to escalate only when a build exceeds a time threshold — quick builds get a local chime, long ones also hit Discord:
 
 ```json
 {
@@ -133,7 +134,8 @@ For builds that take 30+ minutes, heartbeat confirms things haven't hung:
         "steps": [
           { "type": "sound", "sound": "success" },
           { "type": "say", "text": "{Profile} finished in {Duration}" },
-          { "type": "discord", "text": "{profile} done ({duration})", "when": "afk" }
+          { "type": "discord", "text": "{profile} done ({duration})", "when": "afk" },
+          { "type": "discord", "text": "{profile} took {duration} (long build)", "when": "long:5m" }
         ]
       },
       "error": {
@@ -153,6 +155,8 @@ For builds that take 30+ minutes, heartbeat confirms things haven't hung:
   }
 }
 ```
+
+The `long:5m` Discord step in `ready` only fires when the command took 5+ minutes. A 30-second build just plays the chime and speaks. A 10-minute build does both *and* sends a Discord message. This works independently of AFK — you get the escalation whether you're at your desk or not.
 
 ```bash
 # Heartbeat every 5 minutes (config default)

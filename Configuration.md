@@ -355,7 +355,8 @@ All problems are collected into a single multi-line error for easy fixing.
           { "type": "sound", "sound": "success" },
           { "type": "say", "text": "{Profile} ready", "when": "direct" },
           { "type": "say", "text": "{Profile} finished in {Duration}", "when": "run" },
-          { "type": "discord", "text": "{profile} done ({duration})", "when": "afk" }
+          { "type": "discord", "text": "{profile} done ({duration})", "when": "afk" },
+          { "type": "discord", "text": "{profile} took {duration}", "when": "long:5m" }
         ]
       },
       "error": {

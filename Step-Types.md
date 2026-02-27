@@ -28,8 +28,11 @@ Every step supports an optional `"when"` field to control when it runs:
 | `"run"` | Invoked via `notify run` |
 | `"direct"` | Invoked directly (not via `notify run`) |
 | `"hours:X-Y"` | Current hour is within range (24h, e.g. `"hours:8-22"`) |
+| `"long:DURATION"` | Wrapped command took at least this long (e.g. `"long:5m"`) |
 
 Cross-midnight ranges work: `"hours:22-8"` matches 10 PM through 8 AM.
+
+Duration-based escalation: `"long:5m"` fires only when the elapsed time from `notify run`, `watch --pid`, shell hooks, or heartbeat ticks meets or exceeds the threshold. Accepts any Go duration string (`30s`, `5m`, `1h30m`). Always skipped in direct mode, pipe mode, and dry-run.
 
 Multiple conditions cannot be combined on a single step. To achieve AND logic, use multiple steps with different conditions targeting the same output.
 

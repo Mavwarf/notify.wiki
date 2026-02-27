@@ -122,6 +122,8 @@ Show what would happen without actually sending notifications. Displays:
 - Silent mode status
 - Every action with RUN/SKIP markers for each step
 
+Steps with `"when": "long:DURATION"` always show SKIP in dry-run since there is no elapsed time.
+
 ```bash
 notify test              # Default profile (or auto-selected)
 notify test webapp       # Specific profile
