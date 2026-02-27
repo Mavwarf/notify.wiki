@@ -231,6 +231,24 @@ See [Dashboard](Dashboard) for full documentation.
 
 ---
 
+## startup — Register Protocol + Dashboard
+
+```
+notify startup [--port N] [--open]
+```
+
+Combines `notify protocol register` and `notify dashboard` into a single command. Registers the `notify://` URI handler for toast desktop-switching (if not already registered), then launches the web dashboard.
+
+```bash
+notify startup                  # Register protocol + start dashboard
+notify startup --open           # Same, but open a chromeless browser window
+notify startup --port 3000      # Custom port
+```
+
+If protocol registration fails (e.g. on non-Windows platforms), a warning is printed and the dashboard starts anyway.
+
+---
+
 ## history — Event log
 
 ```
