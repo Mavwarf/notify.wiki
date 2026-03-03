@@ -180,18 +180,18 @@ Respects the `--volume` flag.
 ## watch — Process monitoring
 
 ```
-notify watch --pid <PID> [options] [profile] [action]
+notify watch --pid <PID> [options] [profile]
 ```
 
-Watch a running process and fire a notification when it exits. Useful when you forgot to wrap a command with `notify run` — retroactively attach a notification to any running process.
+Watch a running process and fire the `ready` action when it exits. Useful when you forgot to wrap a command with `notify run` — retroactively attach a notification to any running process.
 
 ```bash
 notify watch --pid 12345                     # Default profile, "ready" action
-notify watch --pid 12345 webapp done         # Specific profile and action
+notify watch --pid 12345 webapp              # Specific profile
 notify watch --pid 12345 --echo --log        # With logging and echo
 ```
 
-The process is polled every second. When it exits, the specified action fires with `{command}` set to the process name and `{duration}` set to the time watched (not the process's total lifetime). Exit code mapping is not available since the exit code of an already-running process can't be reliably captured cross-platform.
+The process is polled every second. When it exits, the `ready` action fires with `{command}` set to `PID <N>` and `{duration}` set to the time watched (not the process's total lifetime). Exit code mapping is not available since the exit code of an already-running process can't be reliably captured cross-platform.
 
 ---
 
@@ -412,6 +412,23 @@ During silent mode, invocations exit immediately without firing any steps. Suppr
 
 ---
 
+## init — Generate config
+
+```
+notify init [--defaults]
+```
+
+Create a `notify-config.json` file interactively. Walks through channel selection (toast, Discord, Slack, Telegram), credential entry with validation, options (logging, AFK threshold), and additional profiles with match directories.
+
+```bash
+notify init                # Interactive setup
+notify init --defaults     # Write built-in defaults without prompts
+```
+
+If a config file already exists at the target location, you'll be asked before overwriting.
+
+---
+
 ## config — Config management
 
 ```
@@ -419,6 +436,24 @@ notify config validate
 ```
 
 Check the config file for errors. On success prints `Config OK: <path>`. On failure prints all validation errors and exits 1.
+
+---
+
+## protocol — URI protocol handler
+
+```
+notify protocol <register|unregister|status>
+```
+
+Manage the `notify://` URI protocol handler (Windows only). Used by toast notifications to trigger desktop switching when a "Desktop N" action button is clicked.
+
+```bash
+notify protocol register     # Register notify:// handler in Windows Registry
+notify protocol unregister   # Remove handler
+notify protocol status       # Show registration and virtual desktop info
+```
+
+The `startup` command runs `protocol register` automatically before launching the dashboard.
 
 ---
 

@@ -12,7 +12,7 @@ notify dashboard --open           # Launch in chromeless browser window
 
 The `--open` flag opens the dashboard in Edge or Chrome's `--app` mode (no address bar, no tabs). Falls back to the default browser if app mode isn't available. The browser window is a separate process — closing it doesn't stop the server.
 
-Config is loaded once at startup. The server binds to localhost only. Press `Ctrl+C` to stop.
+The server binds to localhost only. Press `Ctrl+C` to stop. Some endpoints (`/api/config`, `/api/test`, `/api/credentials`, `/api/trigger`) reload config from disk per request, so config changes take effect without restarting the server.
 
 If the server restarts (e.g., after upgrading the binary), the dashboard automatically reloads when the SSE connection reconnects — no manual refresh needed to pick up new frontend changes.
 
@@ -136,6 +136,12 @@ The dashboard exposes these JSON API endpoints (all localhost only):
 | `/api/stats` | GET | Log file metadata (count, size, date range) |
 | `/api/voice` | GET | Say-step text frequencies. Optional `?days=N` |
 | `/api/silent` | GET/POST | Silent mode status (GET) and control (POST) |
+| `/api/voice/play/<hash>` | GET | Play a cached AI voice WAV file |
+| `/api/show` | POST | Bring window to front (app mode only) |
+| `/api/minimize` | POST | Minimize window (app mode only) |
+| `/api/quit` | POST | Quit the app (app mode only) |
+| `/api/open` | POST | Open a URL in the default browser (app mode only) |
+| `/api/topmost` | GET/POST | Always-on-top state (app mode only) |
 
 ## REST trigger API
 

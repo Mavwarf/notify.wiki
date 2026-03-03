@@ -40,6 +40,7 @@ Set in the `"config"` block:
 | `storage` | string | `"sqlite"` | Event log backend: `"sqlite"` (indexed SQL) or `"file"` (flat text file) |
 | `retention_days` | int | `0` | Auto-prune log entries older than N days after every write (0 = keep forever) |
 | `exit_codes` | object | `{}` | Map exit codes to action names (see below) |
+| `max_desktops` | int | `4` | Maximum virtual desktops for desktop switching (1-20) |
 | `openai_voice` | object | `{}` | AI voice generation settings (see below) |
 | `credentials` | object | `{}` | Global credentials for remote steps |
 
@@ -134,6 +135,7 @@ A profile can contain:
 - **`aliases`** — shorthand names for the profile
 - **`match`** — auto-selection rules
 - **`credentials`** — per-profile credential overrides
+- **`desktop`** — virtual desktop number to switch to after notification (Windows, experimental)
 
 ## Action structure
 
@@ -267,6 +269,7 @@ Pre-generate high-quality AI voices for `say` step messages using the OpenAI TTS
 
 ```json
 "openai_voice": {
+  "provider": "openai",
   "model": "tts-1",
   "voice": "nova",
   "speed": 1.0,
@@ -276,6 +279,7 @@ Pre-generate high-quality AI voices for `say` step messages using the OpenAI TTS
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
+| `provider` | string | `"openai"` | TTS provider (currently only `openai` is supported) |
 | `model` | string | `"tts-1"` | OpenAI model: `tts-1` (faster) or `tts-1-hd` (higher quality) |
 | `voice` | string | `"nova"` | Voice: `alloy`, `echo`, `fable`, `onyx`, `nova`, `shimmer` |
 | `speed` | float | `1.0` | Playback speed (0.25–4.0) |

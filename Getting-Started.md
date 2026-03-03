@@ -14,7 +14,14 @@ notify attention   # alert sound + "Default needs your attention"
 When no config file exists, a hint is printed to stderr:
 `notify: using built-in defaults (create notify-config.json to customize)`
 
-To customize notifications, create a config file as described below.
+To customize notifications, create a config file. The fastest way is the interactive setup:
+
+```bash
+notify init                # Interactive setup (channels, credentials, profiles)
+notify init --defaults     # Write built-in defaults without prompts
+```
+
+Or create one manually as described below.
 
 ## Creating your first config
 

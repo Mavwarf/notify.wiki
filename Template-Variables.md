@@ -1,6 +1,6 @@
 # Template Variables
 
-Template variables are placeholders in step text fields that get replaced with runtime values. They work in all text-based step types: `say`, `toast`, `discord`, `discord_voice`, `slack`, `telegram`, `telegram_audio`, `telegram_voice`, and `webhook`.
+Template variables are placeholders in step text fields that get replaced with runtime values. They work in all text-based step types: `say`, `toast`, `discord`, `discord_voice`, `slack`, `telegram`, `telegram_audio`, `telegram_voice`, `webhook`, `plugin`, and `mqtt`.
 
 ## Always available
 

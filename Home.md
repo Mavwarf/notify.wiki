@@ -66,7 +66,7 @@ go install github.com/Mavwarf/notify/cmd/notify@latest
 ```bash
 git clone https://github.com/Mavwarf/notify.git
 cd notify
-go build -o notify ./cmd/notify
+go build -o output/notify ./cmd/notify
 ```
 
 ## Platform notes
@@ -77,7 +77,7 @@ go build -o notify ./cmd/notify
 | **macOS** | Core Audio (built-in) | `say` command (built-in) | AppleScript (built-in) | Works out of the box |
 | **Linux** | ALSA (requires `libasound2`) | `espeak` (install separately) | `notify-send` (install separately) | CGO required for build |
 
-Voice step types (`discord_voice`, `telegram_voice`) require `ffmpeg` on PATH for OGG conversion.
+The `telegram_voice` step type requires `ffmpeg` on PATH for OGG conversion.
 
 ## Wiki contents
 
