@@ -8,7 +8,7 @@ Long-running terminal commands finish silently. `notify` gives you instant feedb
 
 - **12 step types** — sound, say (TTS), toast, Discord, Discord voice, Slack, Telegram, Telegram audio, Telegram voice, webhook, plugin, MQTT
 - **Profile system** — per-project configs with inheritance, aliases, and auto-selection by directory
-- **Web dashboard** — local UI with live watch, history, config viewer, dry-run testing, and charts
+- **Web dashboard** — local UI with summary, breakdown, time spent, history, config, dry-run testing, voice, and silent mode tabs
 - **AFK detection** — different notifications when present vs away from keyboard
 - **Duration-based escalation** — `"long:5m"` fires steps only when the command exceeded a time threshold
 - **Command wrapper** — `notify run -- make build` with exit code mapping, output capture, and heartbeat

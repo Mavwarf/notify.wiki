@@ -133,7 +133,7 @@ Template variables are expanded in the message text.
 
 ---
 
-## test — Dry run
+## test — Dry Run
 
 ```
 notify test [profile]
@@ -454,6 +454,24 @@ notify protocol status       # Show registration and virtual desktop info
 ```
 
 The `startup` command runs `protocol register` automatically before launching the dashboard.
+
+---
+
+## autostart — Login launch
+
+```
+notify autostart [on|off]
+```
+
+Enable or disable launching `notify-app` on Windows login via the Registry Run key. Without arguments, shows the current autostart status.
+
+```bash
+notify autostart on    # Enable autostart on login
+notify autostart off   # Disable autostart on login
+notify autostart       # Show current status
+```
+
+Windows only. Uses the `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` registry key.
 
 ---
 
