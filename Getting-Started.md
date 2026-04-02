@@ -50,10 +50,7 @@ This defines a `default` profile with a `ready` action that plays a sound and sp
 Place `notify-config.json` in one of these locations (checked in order):
 
 1. **Explicit path** — `notify --config /path/to/config.json ready`
-2. **Next to the binary** — same directory as the `notify` executable (portable)
-3. **User config dir** — `~/.config/notify/notify-config.json` (Linux/macOS) or `%APPDATA%\notify\notify-config.json` (Windows)
-
-For most users, placing the config next to the binary is simplest.
+2. **Default location** — `~/.config/notify/notify-config.json`
 
 ## Running your first notification
 

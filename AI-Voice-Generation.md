@@ -126,7 +126,7 @@ Messages containing any dynamic variable fall back to system TTS. The `generate`
 
 ## Cache details
 
-- **Location:** `~/.config/notify/voice-cache/` (Linux/macOS) or `%APPDATA%\notify\voice-cache\` (Windows)
+- **Location:** `~/.config/notify/voice-cache/`
 - **File naming:** SHA-256 hash of the expanded text, truncated to 16 characters (e.g. `a1b2c3d4e5f60a8b.wav`)
 - **Index file:** `voice-cache.json` maps hashes to original text, voice name, file size, and creation timestamp
 - **Deduplication:** Identical text always maps to the same hash, so the same message used across multiple profiles only generates one WAV

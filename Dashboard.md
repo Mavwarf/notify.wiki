@@ -20,7 +20,9 @@ If the server restarts (e.g., after upgrading the binary), the dashboard automat
 
 The dashboard has 8 tabs, switchable via clicking or keyboard shortcuts (`1`–`8`). Tabs are grouped visually: [Summary, Breakdown, Time Spent], [Silent], [History, Config, Dry Run, Voice].
 
-**Focus mode** (on by default) hides the last four tabs (History, Config, Dry Run, Voice) for a cleaner view. Press `x` to toggle — an "expanded" badge appears in the header when all tabs are shown.
+**Compact mode** (on by default) hides the last four tabs (History, Config, Dry Run, Voice) for a cleaner view. Press `F3` to toggle or use the preferences menu — an "expanded" badge appears in the header when all tabs are shown.
+
+A **preferences button** (⚙) in the header provides quick access to the compact mode toggle and shows the resolved config file path with an "Edit config" button.
 
 ### Summary (Tab 1)
 
@@ -99,6 +101,8 @@ Say-step text frequencies from the event log. Shows rank, count, percentage, and
 
 Pre-generated AI voice entries show a play button to preview the cached WAV directly in the browser.
 
+A **"Generate missing"** button generates all uncached, non-dynamic voice lines via the OpenAI TTS API. Progress streams in real time — each generated voice shows a toast notification with the text and file size. The button displays live progress (`Generating 3/7...`) and refreshes the table on completion.
+
 ## Keyboard shortcuts
 
 | Key | Action |
@@ -107,8 +111,8 @@ Pre-generated AI voice entries show a play button to preview the cached WAV dire
 | `←` `→` | Navigate periods (Summary, Breakdown, Time Spent tabs) |
 | `t` | Jump to today |
 | `d` `w` `m` `y` `a` | Switch range (day/week/month/year/all) |
-| `s` | Toggle screenshot mode |
-| `x` | Toggle focus mode (show/hide last 4 tabs) |
+| `F2` | Toggle screenshot mode |
+| `F3` | Toggle compact mode (show/hide last 4 tabs) |
 
 Shortcuts are disabled when a form input is focused.
 
@@ -121,7 +125,7 @@ Click any profile name anywhere in the dashboard to open a detail modal showing:
 
 ## Screenshot mode
 
-Press `S` to toggle screenshot mode, which replaces real profile names with fake ones (project-alpha, project-beta, etc.) across all tabs. Useful for documentation and blog posts. The name mapping persists in `localStorage`.
+Press `F2` to toggle screenshot mode, which replaces real profile names with fake ones (project-alpha, project-beta, etc.) across all tabs. Useful for documentation and blog posts. The name mapping persists in `localStorage`.
 
 ## Status-bar footer
 

@@ -19,8 +19,7 @@ Notify is configured via a single JSON file: `notify-config.json`.
 Resolved in this order:
 
 1. `--config <path>` (explicit)
-2. `notify-config.json` next to the binary (portable)
-3. `~/.config/notify/notify-config.json` (Linux/macOS) or `%APPDATA%\notify\notify-config.json` (Windows)
+2. `~/.config/notify/notify-config.json`
 
 ## Global options
 
@@ -285,7 +284,7 @@ Pre-generate high-quality AI voices for `say` step messages using the OpenAI TTS
 | `speed` | float | `1.0` | Playback speed (0.25–4.0) |
 | `min_uses` | int | `3` | Minimum event log occurrences before generating a voice |
 
-Cached WAV files are stored in the data directory (`~/.config/notify/voice-cache/` on Linux/macOS, `%APPDATA%\notify\voice-cache\` on Windows). Each file is named by a SHA-256 hash of the text, so identical messages always map to the same file.
+Cached WAV files are stored in `~/.config/notify/voice-cache/`. Each file is named by a SHA-256 hash of the text, so identical messages always map to the same file.
 
 Only fully static messages can be pre-generated. Messages containing runtime-dependent variables like `{duration}`, `{time}`, `{command}`, or `{output}` fall back to system TTS.
 
