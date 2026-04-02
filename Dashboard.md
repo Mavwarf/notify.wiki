@@ -22,7 +22,7 @@ The dashboard has 8 tabs, switchable via clicking or keyboard shortcuts (`1`–`
 
 **Compact mode** (on by default) hides the last four tabs (History, Config, Dry Run, Voice) for a cleaner view. Press `F3` to toggle or use the preferences menu — an "expanded" badge appears in the header when all tabs are shown.
 
-A **preferences button** (⚙) in the header provides quick access to the compact mode toggle and shows the resolved config file path with an "Edit config" button.
+A **preferences button** (⚙) in the header provides quick access to the compact mode toggle, the resolved config file path with an "Edit config" button, and an "Open config folder" button.
 
 ### Summary (Tab 1)
 
